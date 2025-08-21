@@ -1,0 +1,18 @@
+[
+  {
+    "exam": "KEAM",
+    "subject": "Physics",
+    "questionText": "What is force?",
+    "options": ["Mass", "Acceleration", "Product", "Energy"],
+    "correctAnswerIndex": 2,
+    "difficulty": "Medium"
+  },
+  {
+    "exam": "KEAM",
+    "subject": "Chemistry",
+    "questionText": "What is the chemical formula of water?",
+    "options": ["CO2", "H2O", "NaCl", "O2"],
+    "correctAnswerIndex": 1,
+    "difficulty": "Easy"
+  }
+]
