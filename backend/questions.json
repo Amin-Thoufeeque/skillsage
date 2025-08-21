@@ -1,18 +1,119 @@
 [
-  {
-    "exam": "KEAM",
-    "subject": "Physics",
-    "questionText": "What is force?",
-    "options": ["Mass", "Acceleration", "Product", "Energy"],
-    "correctAnswerIndex": 2,
-    "difficulty": "Medium"
-  },
-  {
-    "exam": "KEAM",
-    "subject": "Chemistry",
-    "questionText": "What is the chemical formula of water?",
-    "options": ["CO2", "H2O", "NaCl", "O2"],
-    "correctAnswerIndex": 1,
-    "difficulty": "Easy"
-  }
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "A balloon of mass 60 g is moving up with an acceleration of 4 m/s². The mass to be added to the balloon to descend it down with the same acceleration is (g = 10 m/s²)",
+        "options": [
+            "80 g",
+            "60 g",
+            "100 g",
+            "120 g"
+        ],
+        "correctAnswerIndex": 3,
+        "difficulty": "Medium"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "A body of mass M is at equilibrium under the action of four forces F1, F2, F3 and F4. If F1 is removed from the body then the body moves with an acceleration of",
+        "options": [
+            "F1 / M",
+            "(F1 + F2) / 2M",
+            "(F1 + F2) / M",
+            "(F1 + F4) / 2M"
+        ],
+        "correctAnswerIndex": 1,
+        "difficulty": "Medium"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "If a body at rest undergoes one dimension motion with constant acceleration, then the power delivered to it at a time t is proportional to",
+        "options": [
+            "t",
+            "t²",
+            "t³",
+            "t⁴"
+        ],
+        "correctAnswerIndex": 0,
+        "difficulty": "Medium"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "The collision in which the two colliding particles move together after collision is called",
+        "options": [
+            "completely inelastic collision",
+            "elastic collision",
+            "partial inelastic collision",
+            "collision without transfer of energy"
+        ],
+        "correctAnswerIndex": 0,
+        "difficulty": "Easy"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "The analogy between linear motion and rotational motion are given. The FALSE one is",
+        "options": [
+            "Force : Torque",
+            "Linear Displacement : Angular displacement",
+            "Mass : Moment of inertia",
+            "Linear momentum : Angular momentum"
+        ],
+        "correctAnswerIndex": 4,
+        "difficulty": "Easy"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "If an ideal engine needs to transmit a torque 200 Nm to maintain a rotor at a uniform angular speed of 300 rad/s, then the power required for the engine is",
+        "options": [
+            "30 kW",
+            "60 kW",
+            "90 kW",
+            "150 kW"
+        ],
+        "correctAnswerIndex": 1,
+        "difficulty": "Medium"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "If a body is taken above the surface of earth, it loses its weight by 20% at a height of",
+        "options": [
+            "(√5/2)R",
+            "(√5/2.5) R",
+            "(√5/2 + 1) R",
+            "(1 + √5/2) R"
+        ],
+        "correctAnswerIndex": 2,
+        "difficulty": "Medium"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "If a planet orbits the sun in an elliptical orbit, the quantities associated with the planet that remain constant are",
+        "options": [
+            "kinetic energy and total energy",
+            "potential energy and angular momentum",
+            "linear speed and angular velocity",
+            "total energy and angular momentum"
+        ],
+        "correctAnswerIndex": 2,
+        "difficulty": "Medium"
+    },
+    {
+        "exam": "KEAM",
+        "subject": "Physics",
+        "questionText": "For the flow of incompressible liquid through a pipe, the Venturi-meter is used to measure the",
+        "options": [
+            "pressure of liquid",
+            "volume of flow",
+            "speed of flow",
+            "temperature of liquid"
+        ],
+        "correctAnswerIndex": 3,
+        "difficulty": "Easy"
+    }
 ]
