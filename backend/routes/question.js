@@ -13,10 +13,14 @@ questionRouter.get('/questions', (req, res) => {
 })
 
 questionRouter.post('/answers', (req, res) => {
-//    const questionId = req.body.questionId;
-//    const answerIndex= req.body.answerIndex
-  const {questionId,answerIndex} = req.body;
-   
-    questionHelper.getAnswers(questionId,answerIndex).then(response => res.json(response))
+    const { questionId, answerIndex } = req.body;
+
+    questionHelper.getAnswers(questionId, answerIndex).then(response => res.json(response))
 })
+
+questionRouter.post('/solution', (req, res) => {
+    const { questionText } = req.body;
+    questionHelper.solveQuestion(questionText).then(response => res.json(response)).catch(e => res.json(e))
+})
+
 module.exports = questionRouter;
