@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:skillsage/Infrastructure/question_impl.dart';
+import 'package:skillsage/Domain/Question/question_model.dart';
 import 'package:skillsage/Presentation/solution_screen.dart';
 
 class QuestionPage extends StatefulWidget {
@@ -10,17 +10,6 @@ class QuestionPage extends StatefulWidget {
 }
 
 class _QuestionPageState extends State<QuestionPage> {
-  final List<Map<String, dynamic>> questions = [
-    {
-      'questionText': 'What is the capital of India?',
-      'options': ['Mumbai', 'Delhi', 'Chennai', 'Kolkata'],
-    },
-    {
-      'questionText': 'What is the chemical formula for water?',
-      'options': ['CO2', 'H2O', 'NaCl', 'O2'],
-    },
-  ];
-
   int currentIndex = 0;
   int? selectedOption;
   @override
@@ -38,18 +27,18 @@ class _QuestionPageState extends State<QuestionPage> {
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: LinearProgressIndicator(
-                value: (currentIndex + 1) / questions.length,
+                value: (currentIndex + 1) / sampleQuestionModel.length,
                 minHeight: 8,
                 backgroundColor: Colors.grey[300],
                 color: Colors.blueAccent,
               ),
             ),
             Text(
-              questions[currentIndex]['questionText'],
+              sampleQuestionModel[currentIndex].questionText,
               style: TextStyle(fontSize: 18),
             ),
             SizedBox(height: 10),
-            ...List.generate(questions[currentIndex]['options'].length, (
+            ...List.generate(sampleQuestionModel[currentIndex].options.length, (
               index,
             ) {
               return GestureDetector(
@@ -81,7 +70,7 @@ class _QuestionPageState extends State<QuestionPage> {
                   ),
                   child: Center(
                     child: Text(
-                      questions[currentIndex]['options'][index],
+                      sampleQuestionModel[currentIndex].options[index],
                       style: TextStyle(color: Colors.black, fontSize: 18),
                     ),
                   ),
@@ -117,7 +106,18 @@ class _QuestionPageState extends State<QuestionPage> {
                 ),
               ),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  if (selectedOption == null) {
+                    return;
+                  }
+                  if (sampleQuestionModel[currentIndex].correctAnswerIndex ==
+                      selectedOption) {
+                    setState(() {
+                      currentIndex++;
+                      selectedOption = null;
+                    });
+                  }
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.grey[100],
                   foregroundColor: Colors.black,

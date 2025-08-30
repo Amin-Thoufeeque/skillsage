@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:skillsage/Domain/DI/di.dart';
 import 'package:skillsage/Presentation/Home%20Screen/home_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ConfigureIntegeration();
   runApp(const MyApp());
 }
 
