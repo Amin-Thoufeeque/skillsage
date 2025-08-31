@@ -4,10 +4,10 @@ const { default: mongoose } = require('mongoose');
 const { GoogleGenAI } = require('@google/genai');
 module.exports = {
 
-    getQuestionByDifficulty: (difficulty) => {
+    getQuestionBySubjects: (subjects) => {
         return new Promise((resolve, reject) => {
             try {
-                Question.find({ difficulty: { $in: difficulty } }).limit(5).then((response) => {
+                Question.find({ subject: { $in: subjects } }).limit(5).then((response) => {
                     console.log(response)
                     return resolve(response)
                 }).catch((e) => reject(e))

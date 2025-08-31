@@ -3,11 +3,11 @@ const questionRouter = express.Router();
 const questionHelper = require('../helpers/question')
 
 questionRouter.get('/questions', (req, res) => {
-    const difficulty = req.query.difficulty;
-    if (!difficulty) {
-        return res.status(400).json({ msg: 'Difficulty query parameter is required' });
+    const subjects = req.query.subjects;
+    if (!subjects) {
+        return res.status(400).json({ msg: 'subjects query parameter is required' });
     }
-    questionHelper.getQuestionByDifficulty(difficulty).then((question) => {
+    questionHelper.getQuestionBySubjects(subjects).then((question) => {
         res.json(question)
     }).catch(e => res.json({ 'msg': e }))
 })
