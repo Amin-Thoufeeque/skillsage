@@ -37,5 +37,14 @@ class QuestionBloc extends Bloc<QuestionEvent, QuestionState> {
         ),
       );
     });
+    on<MoveToNextQuestion>(
+      (event, emit) => emit(
+        state.copyWith(currentQuestionIndex: state.currentQuestionIndex + 1),
+      ),
+    );
+    on<SelectAnOption>(
+      (event, emit) =>
+          emit(state.copyWith(selectedOptionIndex: event.selectedOptionIndex)),
+    );
   }
 }

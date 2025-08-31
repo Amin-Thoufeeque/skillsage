@@ -3,16 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skillsage/Application/Question/question_bloc.dart';
 import 'package:skillsage/Presentation/solution_screen.dart';
 
-class QuestionPage extends StatefulWidget {
+class QuestionPage extends StatelessWidget {
   const QuestionPage({super.key});
 
-  @override
-  State<QuestionPage> createState() => _QuestionPageState();
-}
-
-class _QuestionPageState extends State<QuestionPage> {
-  int currentIndex = 0;
-  int? selectedOption;
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<QuestionBloc, QuestionState>(
@@ -26,7 +19,7 @@ class _QuestionPageState extends State<QuestionPage> {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              state.questions[currentIndex].subject,
+              state.questions[state.currentQuestionIndex].subject,
               style: TextStyle(fontSize: 30),
             ),
             centerTitle: true,
@@ -39,56 +32,61 @@ class _QuestionPageState extends State<QuestionPage> {
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: LinearProgressIndicator(
-                    value: (currentIndex + 1) / state.questions.length,
+                    value:
+                        (state.currentQuestionIndex + 1) /
+                        state.questions.length,
                     minHeight: 8,
                     backgroundColor: Colors.grey[300],
                     color: Colors.blueAccent,
                   ),
                 ),
                 Text(
-                  state.questions[currentIndex].questionText,
+                  state.questions[state.currentQuestionIndex].questionText,
                   style: TextStyle(fontSize: 18),
                 ),
                 SizedBox(height: 10),
-                ...List.generate(state.questions[currentIndex].options.length, (
-                  index,
-                ) {
-                  return GestureDetector(
-                    onTap: () {
-                      if (selectedOption == index) {
-                        setState(() {
-                          selectedOption = null;
-                        });
-                      } else {
-                        setState(() {
-                          selectedOption = index;
-                        });
-                      }
-                    },
-                    child: Container(
-                      margin: EdgeInsets.all(8),
-                      height: 60,
-                      decoration: BoxDecoration(
-                        color: selectedOption == index
-                            ? Colors.lightBlue.shade200
-                            : Colors.grey.shade100,
-                        border: Border.all(
-                          color: selectedOption == index
-                              ? Colors.lightBlue
-                              : Colors.grey.shade400,
-                          width: 1.5,
+                ...List.generate(
+                  state.questions[state.currentQuestionIndex].options.length,
+                  (index) {
+                    return GestureDetector(
+                      onTap: () {
+                        if (state.selectedOptionIndex == index) {
+                          BlocProvider.of<QuestionBloc>(
+                            context,
+                          ).add(SelectAnOption(selectedOptionIndex: null));
+                        } else {
+                          BlocProvider.of<QuestionBloc>(
+                            context,
+                          ).add(SelectAnOption(selectedOptionIndex: index));
+                        }
+                      },
+                      child: Container(
+                        margin: EdgeInsets.all(8),
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: state.selectedOptionIndex == index
+                              ? Colors.lightBlue.shade200
+                              : Colors.grey.shade100,
+                          border: Border.all(
+                            color: state.selectedOptionIndex == index
+                                ? Colors.lightBlue
+                                : Colors.grey.shade400,
+                            width: 1.5,
+                          ),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Center(
-                        child: Text(
-                          state.questions[currentIndex].options[index],
-                          style: TextStyle(color: Colors.black, fontSize: 18),
+                        child: Center(
+                          child: Text(
+                            state
+                                .questions[state.currentQuestionIndex]
+                                .options[index],
+                            style: TextStyle(color: Colors.black, fontSize: 18),
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                }),
+                    );
+                  },
+                ),
               ],
             ),
           ),
@@ -124,15 +122,21 @@ class _QuestionPageState extends State<QuestionPage> {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      if (selectedOption == null) {
+                      if (state.selectedOptionIndex == null) {
                         return;
                       }
-                      if (state.questions[currentIndex].correctAnswerIndex ==
-                          selectedOption) {
-                        setState(() {
-                          currentIndex++;
-                          selectedOption = null;
-                        });
+                      if (state
+                                  .questions[state.currentQuestionIndex]
+                                  .correctAnswerIndex ==
+                              state.selectedOptionIndex &&
+                          state.questions.length >=
+                              state.currentQuestionIndex) {
+                        BlocProvider.of<QuestionBloc>(
+                          context,
+                        ).add(MoveToNextQuestion());
+                        BlocProvider.of<QuestionBloc>(
+                          context,
+                        ).add(SelectAnOption(selectedOptionIndex: null));
                       }
                     },
                     style: ElevatedButton.styleFrom(

@@ -9,6 +9,8 @@ abstract class QuestionState with _$QuestionState {
     required final Option<Either<Failure, List<QuestionModel>>>
     getQuestionsFunc,
     required final List<QuestionModel> questions,
+    required int currentQuestionIndex,
+    required int? selectedOptionIndex,
   }) = _QuestionState;
   factory QuestionState.initial() => QuestionState(
     errorMessage: '',
@@ -16,5 +18,7 @@ abstract class QuestionState with _$QuestionState {
     isLoading: false,
     getQuestionsFunc: None(),
     questions: [],
+    currentQuestionIndex: 0,
+    selectedOptionIndex: null,
   );
 }
