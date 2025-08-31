@@ -18,7 +18,7 @@ class QuestionImpl implements QuestionService {
     try {
       Response response = await dio.get(
         '$baseUrl/questions',
-        queryParameters: {'subject': subjects},
+        queryParameters: {'subjects': subjects},
       );
       if (response.statusCode == 400) {
         return Left(Failure(errorMessage: 'Something went wrong!.'));

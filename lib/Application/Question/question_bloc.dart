@@ -1,0 +1,41 @@
+import 'package:bloc/bloc.dart';
+import 'package:dartz/dartz.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
+import 'package:skillsage/Domain/Failure/failure.dart';
+import 'package:skillsage/Domain/Question/question_model.dart';
+import 'package:skillsage/Domain/Question/question_service.dart';
+
+part 'question_event.dart';
+part 'question_state.dart';
+part 'question_bloc.freezed.dart';
+
+@injectable
+class QuestionBloc extends Bloc<QuestionEvent, QuestionState> {
+  QuestionService questionService;
+  QuestionBloc(this.questionService) : super(QuestionState.initial()) {
+    on<GetQuestionSubjects>((event, emit) async {
+      emit(state.copyWith(isLoading: true));
+      final getQuestionFunc = await questionService.getQuestions(
+        subjects: event.subjects,
+      );
+      getQuestionFunc.fold(
+        (failure) => emit(
+          state.copyWith(
+            isLoading: false,
+            isError: true,
+            errorMessage: failure.errorMessage,
+            questions: [],
+          ),
+        ),
+        (questions) => emit(
+          state.copyWith(
+            isError: false,
+            isLoading: false,
+            questions: questions,
+          ),
+        ),
+      );
+    });
+  }
+}

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skillsage/Application/Question/question_bloc.dart';
 import 'package:skillsage/Presentation/Home%20Screen/home_screen.dart';
 import 'package:skillsage/Presentation/question_page.dart';
 
@@ -38,10 +40,11 @@ class SelectSubjectScreen extends StatelessWidget {
                   borderRadius: BorderRadiusGeometry.circular(5),
                 ),
                 onPressed: () {
+                  BlocProvider.of<QuestionBloc>(
+                    context,
+                  ).add(GetQuestionSubjects(subjects: keamExamSubjects));
                   Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(
-                      builder: (context) => QuestionPage(),
-                    ),
+                    MaterialPageRoute(builder: (context) => QuestionPage()),
                     (route) => false,
                   );
                 },
