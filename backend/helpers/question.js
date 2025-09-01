@@ -42,15 +42,17 @@ module.exports = {
         )
     },
 
-    solveQuestion: (question) => {
+    solveQuestion: (question, options) => {
         return new Promise(async (resolve, reject) => {
             try {
                 const ai = new GoogleGenAI(process.env.GEMINI_API_KEY)
                 const response = await ai.models.generateContent({
                     model: "gemini-2.5-flash",
-                    contents: `solve this question by providing each step:${question}`
+                    contents: `solve this question by providing each step: ${question}\n these are the options: ${options}.\nPlease provide the explanation in plain text without any LaTeX or math formatting.`
                 })
-                resolve({ solution: response.text })
+                const cleanedText = response.text;
+                //.replace(/^\*\s+/gm, '');
+                resolve({ solution: cleanedText })
             }
             catch (e) {
                 console.log(e)

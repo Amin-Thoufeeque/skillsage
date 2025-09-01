@@ -33,4 +33,27 @@ class QuestionImpl implements QuestionService {
       return Left(Failure(errorMessage: 'Something went wrong!'));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> getSolution({
+    required String question,
+    required List<String> options,
+  }) async {
+    try {
+      Response response = await dio.post(
+        '$baseUrl/solution',
+        data: {'questionText': question, 'options': options},
+      );
+      var data = response.data;
+      print(data);
+      if (response.statusCode == 200) {
+        return Right(data['solution']);
+      }
+
+      return Left(Failure(errorMessage: 'Error'));
+    } catch (e) {
+      log(e.toString());
+      return Left(Failure(errorMessage: 'Something went wrong!'));
+    }
+  }
 }

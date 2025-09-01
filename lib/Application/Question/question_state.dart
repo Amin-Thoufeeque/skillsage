@@ -12,6 +12,9 @@ abstract class QuestionState with _$QuestionState {
     required int currentQuestionIndex,
     required int? selectedOptionIndex,
     required List<String> selectedSubjects,
+    required Option<Either<Failure, String>> getSolutionFunc,
+    required String solutionText,
+    required String solutionQuestion,
   }) = _QuestionState;
   factory QuestionState.initial() => QuestionState(
     errorMessage: '',
@@ -22,5 +25,8 @@ abstract class QuestionState with _$QuestionState {
     currentQuestionIndex: 0,
     selectedOptionIndex: null,
     selectedSubjects: [],
+    getSolutionFunc: None(),
+    solutionText: '',
+    solutionQuestion: '',
   );
 }

@@ -98,6 +98,16 @@ class QuestionPage extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
+                      BlocProvider.of<QuestionBloc>(context).add(
+                        GetQuestionSolution(
+                          question: state
+                              .questions[state.currentQuestionIndex]
+                              .questionText,
+                          options: state
+                              .questions[state.currentQuestionIndex]
+                              .options,
+                        ),
+                      );
                       Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (context) => SolutionScreen(),
@@ -129,7 +139,7 @@ class QuestionPage extends StatelessWidget {
                                   .questions[state.currentQuestionIndex]
                                   .correctAnswerIndex ==
                               state.selectedOptionIndex &&
-                          state.questions.length <=
+                          state.questions.length >=
                               state.currentQuestionIndex) {
                         BlocProvider.of<QuestionBloc>(
                           context,

@@ -55,5 +55,28 @@ class QuestionBloc extends Bloc<QuestionEvent, QuestionState> {
       }
       emit(state.copyWith(selectedSubjects: selectedSubjects));
     });
+    on<GetQuestionSolution>((event, emit) async {
+      emit(state.copyWith(isLoading: true));
+      final getSolutionFunc = await questionService.getSolution(
+        question: event.question,
+        options: event.options,
+      );
+      getSolutionFunc.fold(
+        (failure) => emit(
+          state.copyWith(
+            errorMessage: failure.errorMessage,
+            isLoading: false,
+            isError: true,
+          ),
+        ),
+        (solution) => emit(
+          state.copyWith(
+            isLoading: false,
+            solutionText: solution,
+            solutionQuestion: event.question,
+          ),
+        ),
+      );
+    });
   }
 }

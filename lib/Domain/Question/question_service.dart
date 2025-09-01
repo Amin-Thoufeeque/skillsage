@@ -6,4 +6,8 @@ abstract class QuestionService {
   Future<Either<Failure, List<QuestionModel>>> getQuestions({
     required List<String> subjects,
   });
+  Future<Either<Failure, String>> getSolution({
+    required String question,
+    required List<String> options,
+  });
 }

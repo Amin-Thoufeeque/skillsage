@@ -19,8 +19,8 @@ questionRouter.post('/answers', (req, res) => {
 })
 
 questionRouter.post('/solution', (req, res) => {
-    const { questionText } = req.body;
-    questionHelper.solveQuestion(questionText).then(response => res.json(response)).catch(e => res.json(e))
+    const { questionText, options } = req.body;
+    questionHelper.solveQuestion(questionText, options).then(response => res.json(response)).catch(e => res.json(e))
 })
 
 module.exports = questionRouter;

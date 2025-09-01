@@ -9,4 +9,8 @@ abstract class QuestionEvent with _$QuestionEvent {
   }) = SelectAnOption;
   const factory QuestionEvent.selectSubjects({required String subject}) =
       SelectSubjects;
+  const factory QuestionEvent.getQuestionSolution({
+    required String question,
+    required List<String> options,
+  }) = GetQuestionSolution;
 }
