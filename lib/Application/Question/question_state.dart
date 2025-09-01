@@ -11,6 +11,7 @@ abstract class QuestionState with _$QuestionState {
     required final List<QuestionModel> questions,
     required int currentQuestionIndex,
     required int? selectedOptionIndex,
+    required List<String> selectedSubjects,
   }) = _QuestionState;
   factory QuestionState.initial() => QuestionState(
     errorMessage: '',
@@ -20,5 +21,6 @@ abstract class QuestionState with _$QuestionState {
     questions: [],
     currentQuestionIndex: 0,
     selectedOptionIndex: null,
+    selectedSubjects: [],
   );
 }

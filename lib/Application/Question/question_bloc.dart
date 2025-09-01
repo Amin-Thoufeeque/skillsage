@@ -17,7 +17,7 @@ class QuestionBloc extends Bloc<QuestionEvent, QuestionState> {
     on<GetQuestionSubjects>((event, emit) async {
       emit(state.copyWith(isLoading: true));
       final getQuestionFunc = await questionService.getQuestions(
-        subjects: event.subjects,
+        subjects: state.selectedSubjects,
       );
       getQuestionFunc.fold(
         (failure) => emit(
@@ -46,5 +46,14 @@ class QuestionBloc extends Bloc<QuestionEvent, QuestionState> {
       (event, emit) =>
           emit(state.copyWith(selectedOptionIndex: event.selectedOptionIndex)),
     );
+    on<SelectSubjects>((event, emit) {
+      List<String> selectedSubjects = List<String>.from(state.selectedSubjects);
+      if (selectedSubjects.contains(event.subject)) {
+        selectedSubjects.remove(event.subject);
+      } else {
+        selectedSubjects.add(event.subject);
+      }
+      emit(state.copyWith(selectedSubjects: selectedSubjects));
+    });
   }
 }

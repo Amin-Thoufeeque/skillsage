@@ -55,13 +55,14 @@ extension QuestionEventPatterns on QuestionEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( GetQuestionSubjects value)?  getQuestionSubjects,TResult Function( MoveToNextQuestion value)?  moveToNextQuestion,TResult Function( SelectAnOption value)?  selectAnOption,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( GetQuestionSubjects value)?  getQuestionSubjects,TResult Function( MoveToNextQuestion value)?  moveToNextQuestion,TResult Function( SelectAnOption value)?  selectAnOption,TResult Function( SelectSubjects value)?  selectSubjects,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case GetQuestionSubjects() when getQuestionSubjects != null:
 return getQuestionSubjects(_that);case MoveToNextQuestion() when moveToNextQuestion != null:
 return moveToNextQuestion(_that);case SelectAnOption() when selectAnOption != null:
-return selectAnOption(_that);case _:
+return selectAnOption(_that);case SelectSubjects() when selectSubjects != null:
+return selectSubjects(_that);case _:
   return orElse();
 
 }
@@ -79,13 +80,14 @@ return selectAnOption(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( GetQuestionSubjects value)  getQuestionSubjects,required TResult Function( MoveToNextQuestion value)  moveToNextQuestion,required TResult Function( SelectAnOption value)  selectAnOption,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( GetQuestionSubjects value)  getQuestionSubjects,required TResult Function( MoveToNextQuestion value)  moveToNextQuestion,required TResult Function( SelectAnOption value)  selectAnOption,required TResult Function( SelectSubjects value)  selectSubjects,}){
 final _that = this;
 switch (_that) {
 case GetQuestionSubjects():
 return getQuestionSubjects(_that);case MoveToNextQuestion():
 return moveToNextQuestion(_that);case SelectAnOption():
-return selectAnOption(_that);case _:
+return selectAnOption(_that);case SelectSubjects():
+return selectSubjects(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -102,13 +104,14 @@ return selectAnOption(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( GetQuestionSubjects value)?  getQuestionSubjects,TResult? Function( MoveToNextQuestion value)?  moveToNextQuestion,TResult? Function( SelectAnOption value)?  selectAnOption,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( GetQuestionSubjects value)?  getQuestionSubjects,TResult? Function( MoveToNextQuestion value)?  moveToNextQuestion,TResult? Function( SelectAnOption value)?  selectAnOption,TResult? Function( SelectSubjects value)?  selectSubjects,}){
 final _that = this;
 switch (_that) {
 case GetQuestionSubjects() when getQuestionSubjects != null:
 return getQuestionSubjects(_that);case MoveToNextQuestion() when moveToNextQuestion != null:
 return moveToNextQuestion(_that);case SelectAnOption() when selectAnOption != null:
-return selectAnOption(_that);case _:
+return selectAnOption(_that);case SelectSubjects() when selectSubjects != null:
+return selectSubjects(_that);case _:
   return null;
 
 }
@@ -125,12 +128,13 @@ return selectAnOption(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<String> subjects)?  getQuestionSubjects,TResult Function()?  moveToNextQuestion,TResult Function( int? selectedOptionIndex)?  selectAnOption,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  getQuestionSubjects,TResult Function()?  moveToNextQuestion,TResult Function( int? selectedOptionIndex)?  selectAnOption,TResult Function( String subject)?  selectSubjects,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case GetQuestionSubjects() when getQuestionSubjects != null:
-return getQuestionSubjects(_that.subjects);case MoveToNextQuestion() when moveToNextQuestion != null:
+return getQuestionSubjects();case MoveToNextQuestion() when moveToNextQuestion != null:
 return moveToNextQuestion();case SelectAnOption() when selectAnOption != null:
-return selectAnOption(_that.selectedOptionIndex);case _:
+return selectAnOption(_that.selectedOptionIndex);case SelectSubjects() when selectSubjects != null:
+return selectSubjects(_that.subject);case _:
   return orElse();
 
 }
@@ -148,12 +152,13 @@ return selectAnOption(_that.selectedOptionIndex);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<String> subjects)  getQuestionSubjects,required TResult Function()  moveToNextQuestion,required TResult Function( int? selectedOptionIndex)  selectAnOption,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  getQuestionSubjects,required TResult Function()  moveToNextQuestion,required TResult Function( int? selectedOptionIndex)  selectAnOption,required TResult Function( String subject)  selectSubjects,}) {final _that = this;
 switch (_that) {
 case GetQuestionSubjects():
-return getQuestionSubjects(_that.subjects);case MoveToNextQuestion():
+return getQuestionSubjects();case MoveToNextQuestion():
 return moveToNextQuestion();case SelectAnOption():
-return selectAnOption(_that.selectedOptionIndex);case _:
+return selectAnOption(_that.selectedOptionIndex);case SelectSubjects():
+return selectSubjects(_that.subject);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -170,12 +175,13 @@ return selectAnOption(_that.selectedOptionIndex);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<String> subjects)?  getQuestionSubjects,TResult? Function()?  moveToNextQuestion,TResult? Function( int? selectedOptionIndex)?  selectAnOption,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  getQuestionSubjects,TResult? Function()?  moveToNextQuestion,TResult? Function( int? selectedOptionIndex)?  selectAnOption,TResult? Function( String subject)?  selectSubjects,}) {final _that = this;
 switch (_that) {
 case GetQuestionSubjects() when getQuestionSubjects != null:
-return getQuestionSubjects(_that.subjects);case MoveToNextQuestion() when moveToNextQuestion != null:
+return getQuestionSubjects();case MoveToNextQuestion() when moveToNextQuestion != null:
 return moveToNextQuestion();case SelectAnOption() when selectAnOption != null:
-return selectAnOption(_that.selectedOptionIndex);case _:
+return selectAnOption(_that.selectedOptionIndex);case SelectSubjects() when selectSubjects != null:
+return selectSubjects(_that.subject);case _:
   return null;
 
 }
@@ -187,73 +193,33 @@ return selectAnOption(_that.selectedOptionIndex);case _:
 
 
 class GetQuestionSubjects implements QuestionEvent {
-  const GetQuestionSubjects({required final  List<String> subjects}): _subjects = subjects;
+  const GetQuestionSubjects();
   
 
- final  List<String> _subjects;
- List<String> get subjects {
-  if (_subjects is EqualUnmodifiableListView) return _subjects;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_subjects);
-}
 
 
-/// Create a copy of QuestionEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$GetQuestionSubjectsCopyWith<GetQuestionSubjects> get copyWith => _$GetQuestionSubjectsCopyWithImpl<GetQuestionSubjects>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetQuestionSubjects&&const DeepCollectionEquality().equals(other._subjects, _subjects));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetQuestionSubjects);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_subjects));
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'QuestionEvent.getQuestionSubjects(subjects: $subjects)';
+  return 'QuestionEvent.getQuestionSubjects()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $GetQuestionSubjectsCopyWith<$Res> implements $QuestionEventCopyWith<$Res> {
-  factory $GetQuestionSubjectsCopyWith(GetQuestionSubjects value, $Res Function(GetQuestionSubjects) _then) = _$GetQuestionSubjectsCopyWithImpl;
-@useResult
-$Res call({
- List<String> subjects
-});
 
 
-
-
-}
-/// @nodoc
-class _$GetQuestionSubjectsCopyWithImpl<$Res>
-    implements $GetQuestionSubjectsCopyWith<$Res> {
-  _$GetQuestionSubjectsCopyWithImpl(this._self, this._then);
-
-  final GetQuestionSubjects _self;
-  final $Res Function(GetQuestionSubjects) _then;
-
-/// Create a copy of QuestionEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? subjects = null,}) {
-  return _then(GetQuestionSubjects(
-subjects: null == subjects ? _self._subjects : subjects // ignore: cast_nullable_to_non_nullable
-as List<String>,
-  ));
-}
-
-
-}
 
 /// @nodoc
 
@@ -354,9 +320,75 @@ as int?,
 }
 
 /// @nodoc
+
+
+class SelectSubjects implements QuestionEvent {
+  const SelectSubjects({required this.subject});
+  
+
+ final  String subject;
+
+/// Create a copy of QuestionEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SelectSubjectsCopyWith<SelectSubjects> get copyWith => _$SelectSubjectsCopyWithImpl<SelectSubjects>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SelectSubjects&&(identical(other.subject, subject) || other.subject == subject));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,subject);
+
+@override
+String toString() {
+  return 'QuestionEvent.selectSubjects(subject: $subject)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SelectSubjectsCopyWith<$Res> implements $QuestionEventCopyWith<$Res> {
+  factory $SelectSubjectsCopyWith(SelectSubjects value, $Res Function(SelectSubjects) _then) = _$SelectSubjectsCopyWithImpl;
+@useResult
+$Res call({
+ String subject
+});
+
+
+
+
+}
+/// @nodoc
+class _$SelectSubjectsCopyWithImpl<$Res>
+    implements $SelectSubjectsCopyWith<$Res> {
+  _$SelectSubjectsCopyWithImpl(this._self, this._then);
+
+  final SelectSubjects _self;
+  final $Res Function(SelectSubjects) _then;
+
+/// Create a copy of QuestionEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? subject = null,}) {
+  return _then(SelectSubjects(
+subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$QuestionState {
 
- String get errorMessage; bool get isLoading; bool get isError; Option<Either<Failure, List<QuestionModel>>> get getQuestionsFunc; List<QuestionModel> get questions; int get currentQuestionIndex; int? get selectedOptionIndex;
+ String get errorMessage; bool get isLoading; bool get isError; Option<Either<Failure, List<QuestionModel>>> get getQuestionsFunc; List<QuestionModel> get questions; int get currentQuestionIndex; int? get selectedOptionIndex; List<String> get selectedSubjects;
 /// Create a copy of QuestionState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -367,16 +399,16 @@ $QuestionStateCopyWith<QuestionState> get copyWith => _$QuestionStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuestionState&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.getQuestionsFunc, getQuestionsFunc) || other.getQuestionsFunc == getQuestionsFunc)&&const DeepCollectionEquality().equals(other.questions, questions)&&(identical(other.currentQuestionIndex, currentQuestionIndex) || other.currentQuestionIndex == currentQuestionIndex)&&(identical(other.selectedOptionIndex, selectedOptionIndex) || other.selectedOptionIndex == selectedOptionIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuestionState&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.getQuestionsFunc, getQuestionsFunc) || other.getQuestionsFunc == getQuestionsFunc)&&const DeepCollectionEquality().equals(other.questions, questions)&&(identical(other.currentQuestionIndex, currentQuestionIndex) || other.currentQuestionIndex == currentQuestionIndex)&&(identical(other.selectedOptionIndex, selectedOptionIndex) || other.selectedOptionIndex == selectedOptionIndex)&&const DeepCollectionEquality().equals(other.selectedSubjects, selectedSubjects));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,errorMessage,isLoading,isError,getQuestionsFunc,const DeepCollectionEquality().hash(questions),currentQuestionIndex,selectedOptionIndex);
+int get hashCode => Object.hash(runtimeType,errorMessage,isLoading,isError,getQuestionsFunc,const DeepCollectionEquality().hash(questions),currentQuestionIndex,selectedOptionIndex,const DeepCollectionEquality().hash(selectedSubjects));
 
 @override
 String toString() {
-  return 'QuestionState(errorMessage: $errorMessage, isLoading: $isLoading, isError: $isError, getQuestionsFunc: $getQuestionsFunc, questions: $questions, currentQuestionIndex: $currentQuestionIndex, selectedOptionIndex: $selectedOptionIndex)';
+  return 'QuestionState(errorMessage: $errorMessage, isLoading: $isLoading, isError: $isError, getQuestionsFunc: $getQuestionsFunc, questions: $questions, currentQuestionIndex: $currentQuestionIndex, selectedOptionIndex: $selectedOptionIndex, selectedSubjects: $selectedSubjects)';
 }
 
 
@@ -387,7 +419,7 @@ abstract mixin class $QuestionStateCopyWith<$Res>  {
   factory $QuestionStateCopyWith(QuestionState value, $Res Function(QuestionState) _then) = _$QuestionStateCopyWithImpl;
 @useResult
 $Res call({
- String errorMessage, bool isLoading, bool isError, Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc, List<QuestionModel> questions, int currentQuestionIndex, int? selectedOptionIndex
+ String errorMessage, bool isLoading, bool isError, Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc, List<QuestionModel> questions, int currentQuestionIndex, int? selectedOptionIndex, List<String> selectedSubjects
 });
 
 
@@ -404,7 +436,7 @@ class _$QuestionStateCopyWithImpl<$Res>
 
 /// Create a copy of QuestionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? errorMessage = null,Object? isLoading = null,Object? isError = null,Object? getQuestionsFunc = null,Object? questions = null,Object? currentQuestionIndex = null,Object? selectedOptionIndex = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? errorMessage = null,Object? isLoading = null,Object? isError = null,Object? getQuestionsFunc = null,Object? questions = null,Object? currentQuestionIndex = null,Object? selectedOptionIndex = freezed,Object? selectedSubjects = null,}) {
   return _then(_self.copyWith(
 errorMessage: null == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
@@ -413,7 +445,8 @@ as bool,getQuestionsFunc: null == getQuestionsFunc ? _self.getQuestionsFunc : ge
 as Option<Either<Failure, List<QuestionModel>>>,questions: null == questions ? _self.questions : questions // ignore: cast_nullable_to_non_nullable
 as List<QuestionModel>,currentQuestionIndex: null == currentQuestionIndex ? _self.currentQuestionIndex : currentQuestionIndex // ignore: cast_nullable_to_non_nullable
 as int,selectedOptionIndex: freezed == selectedOptionIndex ? _self.selectedOptionIndex : selectedOptionIndex // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,selectedSubjects: null == selectedSubjects ? _self.selectedSubjects : selectedSubjects // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -498,10 +531,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String errorMessage,  bool isLoading,  bool isError,  Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc,  List<QuestionModel> questions,  int currentQuestionIndex,  int? selectedOptionIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String errorMessage,  bool isLoading,  bool isError,  Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc,  List<QuestionModel> questions,  int currentQuestionIndex,  int? selectedOptionIndex,  List<String> selectedSubjects)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _QuestionState() when $default != null:
-return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuestionsFunc,_that.questions,_that.currentQuestionIndex,_that.selectedOptionIndex);case _:
+return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuestionsFunc,_that.questions,_that.currentQuestionIndex,_that.selectedOptionIndex,_that.selectedSubjects);case _:
   return orElse();
 
 }
@@ -519,10 +552,10 @@ return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuesti
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String errorMessage,  bool isLoading,  bool isError,  Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc,  List<QuestionModel> questions,  int currentQuestionIndex,  int? selectedOptionIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String errorMessage,  bool isLoading,  bool isError,  Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc,  List<QuestionModel> questions,  int currentQuestionIndex,  int? selectedOptionIndex,  List<String> selectedSubjects)  $default,) {final _that = this;
 switch (_that) {
 case _QuestionState():
-return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuestionsFunc,_that.questions,_that.currentQuestionIndex,_that.selectedOptionIndex);case _:
+return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuestionsFunc,_that.questions,_that.currentQuestionIndex,_that.selectedOptionIndex,_that.selectedSubjects);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -539,10 +572,10 @@ return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuesti
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String errorMessage,  bool isLoading,  bool isError,  Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc,  List<QuestionModel> questions,  int currentQuestionIndex,  int? selectedOptionIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String errorMessage,  bool isLoading,  bool isError,  Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc,  List<QuestionModel> questions,  int currentQuestionIndex,  int? selectedOptionIndex,  List<String> selectedSubjects)?  $default,) {final _that = this;
 switch (_that) {
 case _QuestionState() when $default != null:
-return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuestionsFunc,_that.questions,_that.currentQuestionIndex,_that.selectedOptionIndex);case _:
+return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuestionsFunc,_that.questions,_that.currentQuestionIndex,_that.selectedOptionIndex,_that.selectedSubjects);case _:
   return null;
 
 }
@@ -554,7 +587,7 @@ return $default(_that.errorMessage,_that.isLoading,_that.isError,_that.getQuesti
 
 
 class _QuestionState implements QuestionState {
-  const _QuestionState({required this.errorMessage, required this.isLoading, required this.isError, required this.getQuestionsFunc, required final  List<QuestionModel> questions, required this.currentQuestionIndex, required this.selectedOptionIndex}): _questions = questions;
+  const _QuestionState({required this.errorMessage, required this.isLoading, required this.isError, required this.getQuestionsFunc, required final  List<QuestionModel> questions, required this.currentQuestionIndex, required this.selectedOptionIndex, required final  List<String> selectedSubjects}): _questions = questions,_selectedSubjects = selectedSubjects;
   
 
 @override final  String errorMessage;
@@ -570,6 +603,13 @@ class _QuestionState implements QuestionState {
 
 @override final  int currentQuestionIndex;
 @override final  int? selectedOptionIndex;
+ final  List<String> _selectedSubjects;
+@override List<String> get selectedSubjects {
+  if (_selectedSubjects is EqualUnmodifiableListView) return _selectedSubjects;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_selectedSubjects);
+}
+
 
 /// Create a copy of QuestionState
 /// with the given fields replaced by the non-null parameter values.
@@ -581,16 +621,16 @@ _$QuestionStateCopyWith<_QuestionState> get copyWith => __$QuestionStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuestionState&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.getQuestionsFunc, getQuestionsFunc) || other.getQuestionsFunc == getQuestionsFunc)&&const DeepCollectionEquality().equals(other._questions, _questions)&&(identical(other.currentQuestionIndex, currentQuestionIndex) || other.currentQuestionIndex == currentQuestionIndex)&&(identical(other.selectedOptionIndex, selectedOptionIndex) || other.selectedOptionIndex == selectedOptionIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuestionState&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.getQuestionsFunc, getQuestionsFunc) || other.getQuestionsFunc == getQuestionsFunc)&&const DeepCollectionEquality().equals(other._questions, _questions)&&(identical(other.currentQuestionIndex, currentQuestionIndex) || other.currentQuestionIndex == currentQuestionIndex)&&(identical(other.selectedOptionIndex, selectedOptionIndex) || other.selectedOptionIndex == selectedOptionIndex)&&const DeepCollectionEquality().equals(other._selectedSubjects, _selectedSubjects));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,errorMessage,isLoading,isError,getQuestionsFunc,const DeepCollectionEquality().hash(_questions),currentQuestionIndex,selectedOptionIndex);
+int get hashCode => Object.hash(runtimeType,errorMessage,isLoading,isError,getQuestionsFunc,const DeepCollectionEquality().hash(_questions),currentQuestionIndex,selectedOptionIndex,const DeepCollectionEquality().hash(_selectedSubjects));
 
 @override
 String toString() {
-  return 'QuestionState(errorMessage: $errorMessage, isLoading: $isLoading, isError: $isError, getQuestionsFunc: $getQuestionsFunc, questions: $questions, currentQuestionIndex: $currentQuestionIndex, selectedOptionIndex: $selectedOptionIndex)';
+  return 'QuestionState(errorMessage: $errorMessage, isLoading: $isLoading, isError: $isError, getQuestionsFunc: $getQuestionsFunc, questions: $questions, currentQuestionIndex: $currentQuestionIndex, selectedOptionIndex: $selectedOptionIndex, selectedSubjects: $selectedSubjects)';
 }
 
 
@@ -601,7 +641,7 @@ abstract mixin class _$QuestionStateCopyWith<$Res> implements $QuestionStateCopy
   factory _$QuestionStateCopyWith(_QuestionState value, $Res Function(_QuestionState) _then) = __$QuestionStateCopyWithImpl;
 @override @useResult
 $Res call({
- String errorMessage, bool isLoading, bool isError, Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc, List<QuestionModel> questions, int currentQuestionIndex, int? selectedOptionIndex
+ String errorMessage, bool isLoading, bool isError, Option<Either<Failure, List<QuestionModel>>> getQuestionsFunc, List<QuestionModel> questions, int currentQuestionIndex, int? selectedOptionIndex, List<String> selectedSubjects
 });
 
 
@@ -618,7 +658,7 @@ class __$QuestionStateCopyWithImpl<$Res>
 
 /// Create a copy of QuestionState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? errorMessage = null,Object? isLoading = null,Object? isError = null,Object? getQuestionsFunc = null,Object? questions = null,Object? currentQuestionIndex = null,Object? selectedOptionIndex = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? errorMessage = null,Object? isLoading = null,Object? isError = null,Object? getQuestionsFunc = null,Object? questions = null,Object? currentQuestionIndex = null,Object? selectedOptionIndex = freezed,Object? selectedSubjects = null,}) {
   return _then(_QuestionState(
 errorMessage: null == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
@@ -627,7 +667,8 @@ as bool,getQuestionsFunc: null == getQuestionsFunc ? _self.getQuestionsFunc : ge
 as Option<Either<Failure, List<QuestionModel>>>,questions: null == questions ? _self._questions : questions // ignore: cast_nullable_to_non_nullable
 as List<QuestionModel>,currentQuestionIndex: null == currentQuestionIndex ? _self.currentQuestionIndex : currentQuestionIndex // ignore: cast_nullable_to_non_nullable
 as int,selectedOptionIndex: freezed == selectedOptionIndex ? _self.selectedOptionIndex : selectedOptionIndex // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,selectedSubjects: null == selectedSubjects ? _self._selectedSubjects : selectedSubjects // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

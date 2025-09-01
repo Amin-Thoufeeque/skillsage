@@ -129,7 +129,7 @@ class QuestionPage extends StatelessWidget {
                                   .questions[state.currentQuestionIndex]
                                   .correctAnswerIndex ==
                               state.selectedOptionIndex &&
-                          state.questions.length >=
+                          state.questions.length <=
                               state.currentQuestionIndex) {
                         BlocProvider.of<QuestionBloc>(
                           context,

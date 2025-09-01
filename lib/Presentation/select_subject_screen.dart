@@ -16,45 +16,53 @@ class SelectSubjectScreen extends StatelessWidget {
         centerTitle: true,
       ),
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            ...keamExamSubjects.map(
-              (subject) => SelectableContainer(
-                isSelected: true,
-                onTap: () {},
-                subject: subject,
-              ),
-            ),
+        child: BlocBuilder<QuestionBloc, QuestionState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                ...keamExamSubjects.map(
+                  (subject) => SelectableContainer(
+                    isSelected: state.selectedSubjects.contains(subject),
+                    onTap: () {
+                      BlocProvider.of<QuestionBloc>(
+                        context,
+                      ).add(SelectSubjects(subject: subject));
+                    },
+                    subject: subject,
+                  ),
+                ),
 
-            Padding(
-              padding: EdgeInsetsGeometry.all(10),
-              child: MaterialButton(
-                minWidth: double.infinity,
-                padding: EdgeInsets.all(10),
-                elevation: 0.5,
-                focusElevation: 0,
-                hoverElevation: 0,
-                highlightElevation: 0,
-                color: Colors.lightBlue,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadiusGeometry.circular(5),
+                Padding(
+                  padding: EdgeInsetsGeometry.all(10),
+                  child: MaterialButton(
+                    minWidth: double.infinity,
+                    padding: EdgeInsets.all(10),
+                    elevation: 0.5,
+                    focusElevation: 0,
+                    hoverElevation: 0,
+                    highlightElevation: 0,
+                    color: Colors.lightBlue,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(5),
+                    ),
+                    onPressed: () {
+                      BlocProvider.of<QuestionBloc>(
+                        context,
+                      ).add(GetQuestionSubjects());
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (context) => QuestionPage()),
+                        (route) => false,
+                      );
+                    },
+                    child: Text(
+                      'Confirm',
+                      style: TextStyle(fontSize: 18, color: Colors.white),
+                    ),
+                  ),
                 ),
-                onPressed: () {
-                  BlocProvider.of<QuestionBloc>(
-                    context,
-                  ).add(GetQuestionSubjects(subjects: keamExamSubjects));
-                  Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(builder: (context) => QuestionPage()),
-                    (route) => false,
-                  );
-                },
-                child: Text(
-                  'Confirm',
-                  style: TextStyle(fontSize: 18, color: Colors.white),
-                ),
-              ),
-            ),
-          ],
+              ],
+            );
+          },
         ),
       ),
     );
